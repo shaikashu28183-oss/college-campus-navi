@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Campus Navigation System</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>College Campus Navigation System</h1>
+      <p class="subtitle">Interactive directory, campus map, and shortest-path walking guide</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel map-panel">
+      <div class="panel-header">
+        <h2>Campus Map Layout</h2>
+        <span class="badge">Click any building for details</span>
+      </div>
+
+      <div class="map-wrap">
+        <svg id="campusMap" viewBox="0 0 700 420" role="img" aria-label="Interactive College Campus Map">
+          <!-- Paths (edges) -->
+          <g id="edgesLayer"></g>
+          <!-- Building nodes -->
+          <g id="nodesLayer"></g>
+        </svg>
+      </div>
+
+      <div class="route-finder">
+        <h3>Find Shortest Walking Route</h3>
+        <div class="route-controls">
+          <label>
+            From
+            <select id="startSelect"></select>
+          </label>
+          <label>
+            To
+            <select id="endSelect"></select>
+          </label>
+          <button id="findRouteBtn" class="btn-primary">Get Directions</button>
+          <button id="clearRouteBtn" class="btn-secondary">Clear</button>
+        </div>
+        <div id="routeOutput" class="route-output hidden"></div>
+      </div>
+    </section>
+
+    <aside class="panel directory-panel">
+      <div class="panel-header">
+        <h2>Locations Directory</h2>
+      </div>
+
+      <div class="filters">
+        <input id="searchInput" type="search" placeholder="Search room, lab, block, or landmark..." aria-label="Search locations">
+        <div id="categoryFilters" class="chips"></div>
+      </div>
+
+      <ul id="locationList" class="location-list"></ul>
+    </aside>
+  </main>
+
+  <section id="detailDrawer" class="detail-card hidden" aria-live="polite">
+    <button id="closeDetailBtn" class="close-btn" aria-label="Close details">&times;</button>
+    <div id="detailContent"></div>
+  </section>
+</body>
+</html>
